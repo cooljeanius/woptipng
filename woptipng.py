@@ -20,15 +20,15 @@
 
 #  Please file bugs to https://github.com/matthiaskrgr/woptipng
 
+import argparse  # argument parsing
+import multiprocessing  # cpu count
+import os  # os rename, niceness
+import shutil  # copy files
+import subprocess  # launch advdef, optipng, imagemagick
+import sys  # sys.exit
 from multiprocessing import Pool
-import multiprocessing # cpu count
-from PIL import Image as PIL # compare images
-import subprocess # launch advdef, optipng, imagemagick
-import os # os rename, niceness
-import shutil # copy files
-import argparse # argument parsing
-import sys # sys.exit
 
+from PIL import Image as PIL  # compare images
 
 parser = argparse.ArgumentParser()
 parser.add_argument("inpath", help="file or path (recursively) to be searched for crushable pngss", metavar='path', nargs='+', type=str)
@@ -213,7 +213,7 @@ def optimize_image(image):
         with open(image, 'wb') as f: # write back original file
             f.write(initial_file_content)
     else:
-        print("optimized  {image}  from {size_initial} to {size_after}, {size_delta}b, {perc_delta}%".format(image=image, size_initial=size_initial, size_after=size_after, size_delta=size_delta, perc_delta=str(perc_delta)[0:6]))
+        print(f"optimized  {image}  from {size_initial} to {size_after}, {size_delta}b, {str(perc_delta)[0:6]}%")
 
 check_progs() # all tools available? if not: exit
 
@@ -236,7 +236,7 @@ for i in file_list:
         files_optimized += 1
 # print stats
 if (files_optimized):
-    print("{files_optimized} of {files_processed} files optimized, {size_before} bytes reduced to {size_after} bytes; {size_diff} bytes, {percentage_delta}%".format(files_optimized = files_optimized, files_processed = len(file_list), size_before = size_before, size_after=size_after, size_diff = size_after - size_before, percentage_delta = str((size_after - size_before)/(size_before)*100)[0:6]))
+    print(f"{files_optimized} of {len(file_list)} files optimized, {size_before} bytes reduced to {size_after} bytes; {size_after - size_before} bytes, {str((size_after - size_before)/(size_before)*100)[0:6]}%")
 
     print("Optimization threshold was " + str(THRESHOLD) + "%")
 else:
