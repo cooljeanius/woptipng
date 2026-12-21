@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 
 #    woptipng - attempts to reduce PNGs in size using several other tools
 #    Copyright (C) 2016  Matthias Krüger
@@ -105,7 +104,7 @@ def verify_images(source_img, new_img, transform):
         os.rename(new_img, source_img) # move new image to old image // os.rename(src, dest)
     else: # we can't os.rename(image_after, image_before) because that would leave us with no source for the next transform
         shutil.copy(source_img, new_img) # override new image with old image // shutil.copy(src, dest)
-        debugprint(("TRANSFORMATION unsuccessfull: + " + transform + ", REVERTING " + source_img))
+        debugprint("TRANSFORMATION unsuccessfull: + " + transform + ", REVERTING " + source_img)
 
 def run_imagemagick(image, tmpimage):
     shutil.copy(image, tmpimage)
@@ -185,7 +184,7 @@ def optimize_image(image):
     size_before = os.path.getsize(image)
     while ((size_before > size_after) or (not it)):
         it+=1
-        debugprint(("iteration " + str(it)))
+        debugprint("iteration " + str(it))
         size_before = os.path.getsize(image)
         tmpimage  = image + ".tmp"
 
